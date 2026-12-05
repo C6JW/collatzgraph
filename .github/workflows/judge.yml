@@ -1,0 +1,86 @@
+# Judges submissions. A submission is a pull request that adds exactly one file under Collatz/P/.
+#
+# pull_request_target runs this file from the base branch, never from the pull request.
+#   mark    (write token)  classifies the pull request through the API; runs no code from it
+#   judge   (no token)     builds the one submitted file inside Lean's sandbox
+#   record  (write token)  writes the verdict, merges the earliest accepted submission, updates the ledger
+name: judge
+on:
+  pull_request_target:
+    types: [opened, synchronize, closed]
+permissions: {}
+
+jobs:
+  mark:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    outputs:
+      key: ${{ steps.mark.outputs.key }}
+      sha: ${{ steps.mark.outputs.sha }}
+      reconcile: ${{ steps.mark.outputs.reconcile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: mark
+        run: python3 tools/ci.py mark
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+
+  judge:
+    needs: mark
+    if: needs.mark.outputs.key != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.judge.outputs.verdict }}
+      detail: ${{ steps.judge.outputs.detail }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean, Mathlib and the sandbox
+        run: |
+          sudo apt-get install -y -q bubblewrap >/dev/null
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bash scripts/setup.sh --no-build
+      - id: judge
+        name: Judge the submitted file
+        run: python3 tools/ci.py judge
+        env:
+          N: ${{ github.event.pull_request.number }}
+          KEY: ${{ needs.mark.outputs.key }}
+          SHA: ${{ needs.mark.outputs.sha }}
+
+  record:
+    needs: [mark, judge]
+    if: always() && (needs.mark.outputs.key != '' || needs.mark.outputs.reconcile != '')
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: record
+      queue: max
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/ci.py record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.pull_request.number }}
+          KEY: ${{ needs.mark.outputs.key }}
+          SHA: ${{ needs.mark.outputs.sha }}
+          VERDICT: ${{ needs.judge.outputs.verdict }}
+          DETAIL: ${{ needs.judge.outputs.detail }}
+          RECONCILE: ${{ needs.mark.outputs.reconcile }}

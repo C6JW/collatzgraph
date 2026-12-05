@@ -1,0 +1,28 @@
+# Builds the public page (the graph) from problems.json and ledger.jsonl and publishes it.
+name: site
+on:
+  push:
+    branches: [main]
+    paths: [problems.json, ledger.jsonl, "tools/site*", "tools/titles_ko.json", "Collatz/S/**", "Collatz/Goal.lean"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/site.py site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
