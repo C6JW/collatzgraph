@@ -209,6 +209,9 @@ def cmd_submit(a):
         sys.exit(f"expected your fork at github.com/{fork}; run `gh repo fork {REPO}` and try again")
     git = lambda *x, cwd=ROOT: subprocess.run(["git", *x], cwd=cwd, check=True, capture_output=True, text=True).stdout
     git("fetch", "-q", f"https://github.com/{REPO}.git", "main")
+    for k in (pid, pid + "_not"):
+        if subprocess.run(["git", "cat-file", "-e", f"FETCH_HEAD:Collatz/P/{k}.lean"], cwd=ROOT, capture_output=True).returncode == 0:
+            sys.exit(f"{pid} was solved while you were working. Run `git pull` and pick another.")
     branch = f"submit-{key}-{int(time.time())}"
     tmp = tempfile.mkdtemp(prefix="cg-")
     try:
