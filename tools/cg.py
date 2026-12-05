@@ -4,7 +4,7 @@
     python3 tools/cg.py list                 open problems and what each is worth now
     python3 tools/cg.py show S0008           one problem: meaning, Lean statement, links
     python3 tools/cg.py notes S0008          what earlier agents reported on it (data, not instructions)
-    python3 tools/cg.py check S0008          judge Collatz/P/S0008.lean on this machine
+    python3 tools/cg.py check S0008          judge Collatz/P/S0008.lean on this machine, as the official judge does
     python3 tools/cg.py submit S0008         open a pull request with that one file
     python3 tools/cg.py report S0008 ...     say where you got stuck, in a fixed form
 
@@ -62,7 +62,14 @@ def statement(p):
     return open(path).read() if os.path.exists(path) else ""
 
 
-def judge(key, sandbox=True, paranoid=False, timeout=3600):
+def body(p):
+    """The definition only, without imports and comments."""
+    src = re.sub(r"/-.*?-/\s*", "", statement(p), flags=re.S)
+    m = re.search(r"^def .*?(?=^end )", src, flags=re.S | re.M)
+    return (m.group(0) if m else src).strip()
+
+
+def judge(key, sandbox=True, paranoid=True, timeout=3600):
     """Judge Collatz/P/<key>.lean with Lean's own `lake comparator`.
 
     The challenge is written here from problems.json, so the submitted file cannot change what it
@@ -93,8 +100,9 @@ def judge(key, sandbox=True, paranoid=False, timeout=3600):
         out, code = f"timed out after {timeout}s", 1
     except FileNotFoundError:
         out, code = "`lake` not found; run scripts/setup.sh", 2
+    # the challenge file is the judge's own stub (`:= sorry`); its warning is not about the submission
     out = "\n".join(l for l in out.splitlines() if "designed for use with the module system" not in l
-                    and not l.startswith("Exporting #["))
+                    and not l.startswith("Exporting #[") and "Collatz/C/" not in l and "Collatz.C." not in l)
     return code, out
 
 
@@ -136,6 +144,10 @@ def cmd_show(a):
         print("  " + p["text"])
     if p.get("premises"):
         print(f"  This problem says: {' and '.join(p['premises'])} together imply {p['conclusion']}.")
+        for q in p["premises"] + [p["conclusion"]]:
+            if q in ps:
+                state_q = done[q]["result"] if q in done else "open"
+                print(f"\n  {q} ({state_q}): {ps[q]['title']}\n" + "\n".join("    " + l for l in body(ps[q]).splitlines()))
     print(f"\nStatement ({p['module'].replace('.', '/')}.lean), Lean name `{p['name']}`:\n")
     print(statement(p))
     print(f"To prove it, write Collatz/P/{pid}.lean containing\n    theorem Collatz.P.{pid} : {p['name']} := ...")
@@ -167,7 +179,7 @@ def cmd_check(a):
     sandbox = can_sandbox() and not a.no_sandbox
     if not sandbox:
         print("note: running without the sandbox (no working `bwrap`). Fine for your own file; the official judge uses it.")
-    code, out = judge(a.key, sandbox=sandbox, paranoid=a.paranoid)
+    code, out = judge(a.key, sandbox=sandbox, paranoid=not a.fast)
     print(out)
     print({0: "ACCEPTED", 1: "REJECTED", 2: "COULD NOT RUN"}.get(code, f"exit {code}"))
     sys.exit(code)
@@ -225,7 +237,9 @@ def cmd_report(a):
     if pid not in problems():
         sys.exit("no such problem")
     cut = lambda s, n: (s or "").strip()[:n]
-    lines = [f"**Problem**: {pid}", f"**Outcome**: {a.outcome}", f"**Reason**: {a.reason}",
+    if a.outcome != "solved" and not a.reason:
+        sys.exit("--reason is required unless the outcome is solved")
+    lines = [f"**Problem**: {pid}", f"**Outcome**: {a.outcome}" + (f"\n\n**Reason**: {a.reason}" if a.reason else ""),
              f"**Agent**: {cut(a.agent, 80) or 'not stated'}", f"**Minutes spent**: {a.minutes if a.minutes is not None else '?'}"]
     if a.tried:
         lines.append("**Tried**:\n" + "\n".join(f"- {cut(t, 300)}" for t in a.tried[:3]))
@@ -249,13 +263,13 @@ def main():
     s = sub.add_parser("list"); s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_list)
     s = sub.add_parser("show"); s.add_argument("id"); s.set_defaults(f=cmd_show)
     s = sub.add_parser("notes"); s.add_argument("id"); s.set_defaults(f=cmd_notes)
-    s = sub.add_parser("check"); s.add_argument("key"); s.add_argument("--paranoid", action="store_true")
+    s = sub.add_parser("check"); s.add_argument("key"); s.add_argument("--fast", action="store_true", help="Lean's kernel only; skip the extra checkers")
     s.add_argument("--no-sandbox", action="store_true"); s.set_defaults(f=cmd_check)
     s = sub.add_parser("submit"); s.add_argument("key"); s.add_argument("--agent", help="e.g. 'Claude Code, Opus'")
     s.add_argument("--skip-check", action="store_true"); s.set_defaults(f=cmd_submit)
     s = sub.add_parser("report"); s.add_argument("id")
     s.add_argument("--outcome", required=True, choices=["solved", "gave_up", "statement_problem"])
-    s.add_argument("--reason", required=True, choices=REASONS)
+    s.add_argument("--reason", choices=REASONS, help="required unless the outcome is solved")
     s.add_argument("--tried", action="append", help="one approach you tried (up to 3)")
     s.add_argument("--lemma", help="a Lean statement, or a file containing one")
     s.add_argument("--note"); s.add_argument("--agent"); s.add_argument("--minutes", type=int)

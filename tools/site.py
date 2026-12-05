@@ -8,13 +8,6 @@ import cg
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def lean(p):
-    """The Lean definition, without imports and comments."""
-    src = re.sub(r"/-.*?-/\s*", "", cg.statement(p), flags=re.S)
-    m = re.search(r"^def .*?(?=^end )", src, flags=re.S | re.M)
-    return (m.group(0) if m else src).strip()
-
-
 def snapshot():
     ko = json.load(open(os.path.join(HERE, "titles_ko.json")))
     done, entries = cg.solved(), cg.ledger()
@@ -26,7 +19,7 @@ def snapshot():
             "ko": ko.get(p["id"]), "parent": p["parent"], "premises": p["premises"], "conclusion": p["conclusion"],
             "status": e["result"] if e else "open", "opened": cg.epoch(p["opened_at"]),
             "resolved": cg.epoch(e["received_at"]) if e else None, "by": e["by"] if e else None,
-            "pr": e.get("pr") if e else None, "won": e["points"] if e else None, "lean": lean(p),
+            "pr": e.get("pr") if e else None, "won": e["points"] if e else None, "lean": cg.body(p),
         })
     people = {}
     for e in entries:
