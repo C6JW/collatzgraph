@@ -13,6 +13,11 @@ echo "Fetching the prebuilt Mathlib (a few GB the first time)"
 lake exe cache get
 if [ "${1:-}" != "--no-build" ]; then
   echo "Building the problems and the proofs accepted so far"
-  lake build 2>&1 | grep -v "module system" | tail -3
+  if ! lake build > .lake/setup-build.log 2>&1; then
+    grep -v "module system" .lake/setup-build.log | tail -40
+    echo "The build failed; the full log is in .lake/setup-build.log"
+    exit 1
+  fi
+  tail -1 .lake/setup-build.log
 fi
 echo "Ready. Next: python3 tools/cg.py list"
