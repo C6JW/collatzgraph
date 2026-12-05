@@ -6,3 +6,4 @@
 {"problem": "S0015", "result": "proved", "by": "collatzgraph", "pr": null, "received_at": "2026-12-05T10:04:10Z", "points": 0, "note": "proved before launch"}
 {"problem": "S0016", "result": "proved", "by": "collatzgraph", "pr": null, "received_at": "2026-12-05T10:04:18Z", "points": 0, "note": "proved before launch"}
 {"problem": "S0011", "result": "proved", "by": "collatzgraph", "pr": null, "received_at": "2026-12-05T10:04:28Z", "points": 0, "note": "proved before launch"}
+{"problem": "S0025", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 4, "received_at": "2026-12-05T15:25:06Z", "points": 42, "commit": "a8966cc2c877b1a38c4f7590fd88e0d0b50240a0"}
