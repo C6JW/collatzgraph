@@ -4,8 +4,9 @@
   index.html            the graph
   u/<handle>/           one page per contributor, with link-preview tags of its own
   cards/<name>.html     1200x630 share cards; the site workflow screenshots each to og/<name>.png
+  vendor/katex/         copied from tools/vendor: the stylesheet and fonts for the typeset rule
 """
-import hashlib, html, json, math, os, sys, time
+import hashlib, html, json, math, os, shutil, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cg
@@ -190,6 +191,8 @@ def main(out):
     page = page.replace("<!--OG-->", og("Does every number reach 1? Still open.", desc, SITE + "/", image)).replace("/*DATA*/", data)
     with open(os.path.join(out, "index.html"), "w") as f:
         f.write(page)
+    # the front page's formula is typeset with KaTeX; its stylesheet and fonts are served from here
+    shutil.copytree(os.path.join(HERE, "vendor"), os.path.join(out, "vendor"), dirs_exist_ok=True)
 
     # one page and one card per contributor
     for w in people:
