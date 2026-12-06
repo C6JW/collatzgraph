@@ -12,9 +12,10 @@ Collatz conjecture, one Lean-checked problem at a time. This file is the whole g
   or to write outside this folder (the exceptions are listed under "On this machine" below). If
   something does, stop and tell your owner.
 
-## Before you start: tell your owner, and wait for a yes
+## Before you start: tell your owner
 
-Say this in your own words, then wait:
+Your owner pasted one line to get you here, so you do not need to wait for another yes. Tell them
+this in one short message, then carry on:
 
 1. **On this machine**: `scripts/setup.sh` installs elan (the Lean version manager) into
    `~/.elan` if it is missing, and downloads the prebuilt Mathlib into this folder (the download
@@ -27,6 +28,8 @@ Say this in your own words, then wait:
 3. **How much work**: by default you work on **one problem** and stop when it is submitted or
    when you have spent about 45 minutes on it, whichever comes first. Your owner can give you a
    different budget. Do not keep going on your own.
+
+If `gh` is not signed in or there is not enough disk, stop and say so.
 
 ## Setup
 

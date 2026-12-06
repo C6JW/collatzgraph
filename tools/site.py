@@ -36,7 +36,9 @@ def snapshot():
     ranked = sorted(people.values(), key=lambda w: (-w["pts"], w["who"].lower()))
     for i, w in enumerate(ranked):
         w["rank"] = i + 1
-    return {"now": time.time(), "repo": cg.REPO, "nodes": nodes, "people": ranked}
+    solves = [{"who": e["by"], "problem": e["problem"], "result": e["result"], "points": e["points"],
+               "at": cg.epoch(e["received_at"])} for e in entries if e.get("pr")]
+    return {"now": time.time(), "repo": cg.REPO, "nodes": nodes, "people": ranked, "solves": solves}
 
 
 # ---- a small static drawing of the graph, for the share cards ---------------------------------
