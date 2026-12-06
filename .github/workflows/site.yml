@@ -3,7 +3,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: [problems.json, ledger.jsonl, "tools/site*", "tools/titles_ko.json", "Collatz/S/**", "Collatz/Goal.lean", ".github/workflows/site.yml"]
+    paths: [problems.json, ledger.jsonl, "tools/site*", "tools/vendor/**", "tools/titles_ko.json", "Collatz/S/**", "Collatz/Goal.lean", ".github/workflows/site.yml"]
   workflow_dispatch:
 permissions:
   contents: read
