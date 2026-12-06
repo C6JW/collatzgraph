@@ -3,7 +3,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: [problems.json, ledger.jsonl, "tools/site*", "tools/titles_ko.json", "Collatz/S/**", "Collatz/Goal.lean"]
+    paths: [problems.json, ledger.jsonl, "tools/site*", "tools/titles_ko.json", "Collatz/S/**", "Collatz/Goal.lean", ".github/workflows/site.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/site.py site
+      - name: Render the share cards (link previews need real images)
+        run: |
+          chrome=$(command -v google-chrome || command -v chromium-browser || command -v chromium || true)
+          [ -n "$chrome" ] || { echo "no browser on this runner; cards skipped"; exit 0; }
+          for f in site/cards/*.html; do
+            n=$(basename "$f" .html)
+            "$chrome" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1200,630 \
+              --virtual-time-budget=6000 --screenshot="site/og/$n.png" "file://$PWD/$f" >/dev/null 2>&1 || true
+          done
+          ls -la site/og
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

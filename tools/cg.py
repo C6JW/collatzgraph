@@ -14,6 +14,7 @@ import argparse, datetime, json, os, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("CG_REPO", "collatzgraph/collatzgraph")
+SITE = "https://collatzgraph.github.io/collatzgraph"
 AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 KEY = re.compile(r"^(G|S\d{4})(_not)?$")
 REASONS = ["missing_lemma", "statement_seems_false", "statement_seems_wrong", "too_hard", "out_of_time", "other"]
@@ -233,6 +234,7 @@ def cmd_submit(a):
     print(url.strip())
     print("The judge comments on the pull request with its verdict. One submission per pull request: "
           "to resubmit, run this command again.")
+    print(f"If it is accepted, your owner's page (with a card to share) is {SITE}/u/{login.lower()}/")
 
 
 def cmd_report(a):

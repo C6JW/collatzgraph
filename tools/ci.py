@@ -199,7 +199,8 @@ def reconcile(pid):
                 m = api(f"repos/{REPO}/pulls/{n}/merge", "PUT",
                         {"merge_method": "squash", "sha": sha, "commit_title": f"{key} by @{pr['user']['login']} (#{n})"})
                 entry = enter(pid, key, pr, m["sha"])
-                comment(n, f"Merged. `{pid}` is {entry['result']}; **{entry['points']} points** to @{entry['by']}.")
+                comment(n, f"Merged. `{pid}` is {entry['result']}; **{entry['points']} points** to @{entry['by']}.\n\n"
+                           f"Your page, with a card you can share: {cg.SITE}/u/{entry['by'].lower()}/ (it updates in a minute or two).")
                 changed = True
             except Exception as e:
                 relabel(n, add=["fault"], remove=["passed"])
