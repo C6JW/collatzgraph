@@ -66,6 +66,7 @@ header p { margin: 0; }
   --bg: #04052a; --fg: #eef1fa; --muted: #a9b2dc; --line: rgba(255, 255, 255, .28); --panel: transparent; }
 .hail .front { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 36px 20px 0; display: flex; flex-direction: column; gap: 40px; pointer-events: none; }
 .hail .front a, .hail .front button { pointer-events: auto; }
+.hail .justin { background: none; border-radius: 0; padding: 0; color: #fff1cf; margin-bottom: -20px; }
 svg#hail { display: block; position: absolute; inset: 0; width: 100%; height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .3) 30%, #000 64%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .3) 30%, #000 64%); }
 .t-edge { stroke: #c9d0ff; stroke-opacity: .26; stroke-width: 1; transition: stroke 1.1s ease-out, stroke-opacity 1.1s ease-out; }
@@ -82,7 +83,7 @@ svg#hail { display: block; position: absolute; inset: 0; width: 100%; height: 10
 .hail .rule { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 30px; margin: 0; font-size: 17px; line-height: 1; pointer-events: none; }
 .hail .rule .hangul_fallback { font-family: "Noto Serif KR", var(--serif); font-size: .84em; }
 html:lang(ko) .hail .rule:lang(en), html:lang(en) .hail .rule:lang(ko) { display: none; }
-.hail .path { position: absolute; right: max(20px, calc(50% - 600px)); bottom: 46px; margin: 0; font: 13px/1.4 var(--mono); color: #9aa6d6; font-variant-numeric: tabular-nums; pointer-events: none; }
+.hail .path { position: absolute; left: max(20px, calc(50% - 600px)); bottom: 46px; margin: 0; font: 13px/1.4 var(--mono); color: #9aa6d6; font-variant-numeric: tabular-nums; pointer-events: none; }
 
 /* plain figures: a label in small mono capitals over a number */
 .stats { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -107,6 +108,18 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height
 
 .lb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; }
 .lb-head h2 { margin: 0; }
+/* the leaderboard: a short list in the cover's empty corner (below the cover on narrow screens) */
+.board { font-size: 15px; }
+.board .lb-head { align-items: center; margin-bottom: 8px; }
+.board h2 { font-size: 16px; }
+.board .seg button { font-size: 13px; padding: 4px 10px; }
+.board .rows { max-height: 152px; overflow-y: auto; border-top: 1px solid var(--line); }
+.board td { padding: 8px 0; vertical-align: middle; }
+.board td.rank { width: 2em; text-align: left; }
+.board td.who a { text-decoration: none; }
+.board td.who a:hover { text-decoration: underline; }
+.hail .board { position: absolute; z-index: 1; right: max(20px, calc(50% - 600px)); bottom: 34px; width: 360px; --line: rgba(255, 255, 255, .18); }
+#leaderboard:empty { display: none; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .seg button { font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 0; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
 .seg button + button { border-left: 1px solid var(--line); }
@@ -222,6 +235,15 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
     <!-- the rule, typeset once with KaTeX 0.19.1 (tools/vendor/katex holds its stylesheet and fonts) -->
     <div class="rule" lang="en"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>n</mi><mtext> is even</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>n</mi><mtext> is odd</mtext></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(n) = \begin{cases} n/2 &amp; \text{if } n \text{ is even} \\ 3n+1 &amp; \text{if } n \text{ is odd} \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord">/2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is even</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is odd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
     <div class="rule" lang="ko"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mtext>이 짝수일 때</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mtext>이 홀수일 때</mtext></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(n) = \begin{cases} n/2 &amp; n\text{이 짝수일 때} \\ 3n+1 &amp; n\text{이 홀수일 때} \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord">/2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord text"><span class="mord hangul_fallback">이</span><span class="mord"> </span><span class="mord hangul_fallback">짝수일</span><span class="mord"> </span><span class="mord hangul_fallback">때</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord text"><span class="mord hangul_fallback">이</span><span class="mord"> </span><span class="mord hangul_fallback">홀수일</span><span class="mord"> </span><span class="mord hangul_fallback">때</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+    <div class="board" id="board">
+      <div class="lb-head">
+        <h2 data-t="peopleHead"></h2>
+        <div class="seg" role="group" id="window">
+      <button type="button" id="win-hour" data-win="hour" data-t="winHour" aria-pressed="false"></button><button type="button" id="win-day" data-win="day" data-t="winDay" aria-pressed="false"></button><button type="button" id="win-all" data-win="all" data-t="winAll" aria-pressed="true"></button>
+    </div>
+      </div>
+      <div class="rows"><table><tbody id="people"></tbody></table></div>
+    </div>
     <p class="path" id="hailpath"></p>
   </div>
   <div class="act">
@@ -267,20 +289,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   </div>
 </section>
 
-<section id="leaderboard">
-  <div class="lb-head">
-    <h2 data-t="peopleHead"></h2>
-    <div class="seg" role="group" id="window">
-      <button type="button" id="win-hour" data-win="hour" data-t="winHour" aria-pressed="false"></button><button type="button" id="win-day" data-win="day" data-t="winDay" aria-pressed="false"></button><button type="button" id="win-all" data-win="all" data-t="winAll" aria-pressed="true"></button>
-    </div>
-  </div>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th class="num">#</th><th data-t="name"></th><th class="num" data-t="solved"></th><th class="num" data-t="points"></th><th></th></tr></thead>
-      <tbody id="people"></tbody>
-    </table>
-  </div>
-</section>
+<section id="leaderboard"></section>
 
 <section>
   <h2 data-t="listHead"></h2>
@@ -547,7 +556,6 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   function highlight(who) {
     shown = shown === who ? null : who;
     nodes.forEach(function (n) { var dim = !!shown && n.by !== shown; n.g.classList.toggle('dim', dim); if (n.lab) n.lab.classList.toggle('dim', dim); if (n.edge) n.edge.classList.toggle('dim', !!shown); });
-    Array.prototype.forEach.call(people.querySelectorAll('button[data-who]'), function (b) { b.textContent = t(b.dataset.who === shown ? 'showAll' : 'showIn'); });
   }
 
   /* the Collatz tree: every number that reaches 1 within a few steps. Following a line down is one
@@ -659,17 +667,19 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
     var list = board();
     list.forEach(function (p, i) {
       var tr = h('tr'), who = h('td', 'who'), link = h('a', null, '@' + p.who); link.href = 'u/' + p.who.toLowerCase() + '/'; who.appendChild(link);
-      tr.appendChild(h('td', 'num rank', i + 1)); tr.appendChild(who); tr.appendChild(h('td', 'num', p.n)); tr.appendChild(h('td', 'num', fmt(p.pts)));
-      var td = h('td', 'num'), b = h('button', 'ref', t(p.who === shown ? 'showAll' : 'showIn')); b.type = 'button'; b.dataset.who = p.who;
-      b.addEventListener('click', function () { highlight(p.who); }); td.appendChild(b); tr.appendChild(td); people.appendChild(tr);
+      tr.appendChild(h('td', 'num rank', i + 1)); tr.appendChild(who); tr.appendChild(h('td', 'num', t('pts', { n: fmt(p.pts) }))); people.appendChild(tr);
     });
-    if (!list.length) { var er = h('tr', 'empty'), et = h('td', null, t('empty' + win)); et.colSpan = 5; er.appendChild(et); people.appendChild(er); }
+    if (!list.length) { var er = h('tr', 'empty'), et = h('td', null, t('empty' + win)); et.colSpan = 3; er.appendChild(et); people.appendChild(er); }
     var ir = h('tr', 'invite'), it = h('td'), ib = h('button', 'solid', t('inviteCopy'));
-    it.colSpan = 3; it.appendChild(h('b', null, t('invite')));
+    it.appendChild(h('b', null, t('invite')));
     ib.type = 'button'; ib.id = 'invite-copy'; ib.addEventListener('click', function () { copyJoin(ib, 'inviteCopy'); });
     ir.appendChild(h('td', 'num rank', list.length + 1)); ir.appendChild(it);
     var ic = h('td', 'num'); ic.appendChild(ib); ir.appendChild(ic); people.appendChild(ir);
   }
+  /* in the cover on wide screens; on narrow ones it drops into the section below the map */
+  var boardEl = document.getElementById('board'), slot = document.getElementById('leaderboard'), narrow = matchMedia('(max-width: 900px)');
+  function placeBoard() { (narrow.matches ? slot : hfig).appendChild(boardEl); }
+  placeBoard(); if (narrow.addEventListener) narrow.addEventListener('change', placeBoard);
   Array.prototype.forEach.call(document.querySelectorAll('#window button'), function (b) {
     b.addEventListener('click', function () { win = b.dataset.win; renderBoard(); });
   });
@@ -694,7 +704,8 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
     document.getElementById('joinline').textContent = JOINS[lang];
     document.getElementById('copy').textContent = t('copy');
     document.getElementById('repo').href = 'https://github.com/' + D.repo;
-    var last = done.filter(function (n) { return n.pr; }).slice(-1)[0], ji = document.getElementById('justin');
+    var last = done.filter(function (n) { return n.pr && nowS() - n.resolved < 3 * 3600; }).sort(function (a, b) { return a.resolved - b.resolved; }).slice(-1)[0], ji = document.getElementById('justin');
+    ji.style.display = 'none';
     if (last) { ji.style.display = 'block'; ji.textContent = ''; var ja = h('a', null, t('justin', { who: '@' + last.by, how: t(last.status + 'L'), id: last.id, n: last.won })); ja.href = 'u/' + last.by.toLowerCase() + '/'; ji.appendChild(ja); }
     svg.setAttribute('aria-label', t('graphLabel'));
     renderStats();
