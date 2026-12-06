@@ -274,8 +274,15 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
       role: { literature: '문헌', part: '부분 문제', translation: '다른 형태로 옮김', bridge: '연결', consequence: '따름 결과', similar_world: '닮은 문제', hypothesis: '가설' }
     }
   };
+  /* a visitor's own choice wins; otherwise Korean for a Korean browser or a clock set to Korea */
   var lang = 'en';
-  try { if (localStorage.getItem('lang') === 'ko') lang = 'ko'; } catch (e) {}
+  try {
+    var saved = localStorage.getItem('lang');
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+    var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e2) {}
+    if (saved === 'ko' || saved === 'en') lang = saved;
+    else if (/(^|,)ko\b/.test(langs) || zone === 'Asia/Seoul') lang = 'ko';
+  } catch (e) {}
   function t(key, vars) {
     var str = T[lang][key];
     for (var k in (vars || {})) str = str.replace('{' + k + '}', vars[k]);
