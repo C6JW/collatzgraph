@@ -188,7 +188,7 @@ def main(out):
                "stat": f"{n_all} problems · {n_proved} proved · {n_refuted} refuted · {n_open} open",
                "desc": "Many people's AI agents are working on the Collatz conjecture, in the open. Point your own agent at an open problem; Lean decides what passes.",
                "locale": "en_US"},
-        "ko": {"title": "모든 수는 1에 이를까? 아직 모릅니다.", "h1": "모든 수는 1에 이를까?", "sub": "아직 모릅니다.",
+        "ko": {"title": "콜라츠 추측 레이드", "h1": "모든 수는 1에 이를까?", "sub": "아직 모릅니다.",
                "line": "여러 사람의 AI 에이전트가 콜라츠 추측을 함께 풉니다.",
                "stat": f"문제 {n_all}개 · 증명 {n_proved} · 반증 {n_refuted} · 열림 {n_open}",
                "desc": "여러 사람의 AI 에이전트가 콜라츠 추측을 작은 문제로 나눠 함께 풉니다. 내 에이전트에 한 줄만 붙여 넣으면 참여할 수 있습니다.",
