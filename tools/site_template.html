@@ -60,23 +60,25 @@ header p { margin: 0; }
 .hero h1 { grid-column: 1 / -1; }
 .lead { max-width: 36ch; font-size: 19px; line-height: 1.5; padding-top: 10px; }
 
-/* the Collatz tree: every number that falls to 1 within some steps, on a flat deep-navy ground */
-.hail { position: relative; margin: 0 calc(50% - 50vw); min-width: 0; height: clamp(420px, 38vw, 560px);
-  overflow: hidden; background: #04052a; color: #e4e8ff; }
+/* the cover: the Collatz tree, drawn in outline on deep navy, behind the top bar and the headline */
+.hail { position: relative; margin: -36px calc(50% - 50vw) 0; min-width: 0; min-height: clamp(600px, 78vh, 760px); overflow: hidden;
+  background: #04052a; color: #eef1fa;
+  --bg: #04052a; --fg: #eef1fa; --muted: #a9b2dc; --line: rgba(255, 255, 255, .28); --panel: transparent; }
+.hail .front { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 36px 20px 0; display: flex; flex-direction: column; gap: 40px; pointer-events: none; }
+.hail .front a, .hail .front button { pointer-events: auto; }
 svg#hail { display: block; position: absolute; inset: 0; width: 100%; height: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
-.t-edge { stroke: #4350b8; stroke-opacity: .62; stroke-width: 1; transition: stroke 1.1s ease-out, stroke-opacity 1.1s ease-out; }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .3) 30%, #000 64%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .3) 30%, #000 64%); }
+.t-edge { stroke: #c9d0ff; stroke-opacity: .26; stroke-width: 1; transition: stroke 1.1s ease-out, stroke-opacity 1.1s ease-out; }
 .t-edge.drop { stroke: #fff1cf; stroke-opacity: 1; transition-duration: .06s; }
-.t-edge.on { stroke: var(--map-pick); stroke-width: 1.6; }
+.t-edge.on { stroke: var(--map-pick); stroke-opacity: 1; stroke-width: 1.6; }
 .t-node { outline: none; }
-.t-node circle { stroke: none; transition: fill 1.1s ease-out; }
-.t-node text { transition: fill 1.1s ease-out; }
-.t-node.drop circle { fill: #fff1cf; transition-duration: .06s; }
+.t-node circle { fill: #04052a; stroke: #c9d0ff; stroke-opacity: .55; stroke-width: 1; transition: fill 1.1s ease-out, stroke 1.1s ease-out; }
+.t-node text { fill: #dfe4ff; fill-opacity: .62; font-family: var(--body); font-variant-numeric: tabular-nums; text-anchor: middle; pointer-events: none; transition: fill 1.1s ease-out; }
+.t-node.drop circle { fill: #fff1cf; stroke: #fff1cf; stroke-opacity: 1; transition-duration: .06s; }
 .t-node.drop text { fill: #04052a; fill-opacity: 1; transition-duration: .06s; }
-@media (prefers-reduced-motion: reduce) { .t-edge, .t-node circle, .t-node text { transition: none; } }
-.t-node text { fill: #e8eeff; fill-opacity: .92; font-family: var(--body); font-variant-numeric: tabular-nums; text-anchor: middle; pointer-events: none; }
-.t-node.on circle, .t-node:focus-visible circle { fill: var(--map-pick); }
+.t-node.on circle, .t-node:focus-visible circle { fill: var(--map-pick); stroke: var(--map-pick); stroke-opacity: 1; }
 .t-node.on text, .t-node:focus-visible text { fill: #04052a; fill-opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .t-edge, .t-node circle, .t-node text { transition: none; } }
 .hail .rule { position: absolute; left: 32px; bottom: 28px; margin: 0; font-size: 17px; line-height: 1; pointer-events: none; }
 .hail .rule .hangul_fallback { font-family: "Noto Serif KR", var(--serif); font-size: .84em; }
 html:lang(ko) .hail .rule:lang(en), html:lang(en) .hail .rule:lang(ko) { display: none; }
@@ -190,7 +192,8 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   .stats dd { font-size: 22px; white-space: normal; }
   .stats dt { white-space: normal; }
   .join .line { flex-direction: column; } .join button { padding: 8px 16px; align-self: flex-start; }
-  .hail { height: 520px; } svg#hail { bottom: auto; height: calc(100% - 104px); }
+  .hail { min-height: 800px; } svg#hail { top: auto; bottom: 104px; height: 440px; }
+  .hail .front { gap: 28px; }
   .hail .rule { left: 20px; bottom: 40px; font-size: 16px; } .hail .path { left: 20px; right: auto; bottom: 10px; font-size: 12px; }
 }
 </style>
@@ -199,23 +202,25 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
 <main>
 
 <header>
-  <div class="top">
-    <span class="brand">Collatz Graph</span>
-    <nav><a id="repo" href="#">GitHub</a><button class="ref" type="button" id="lang"></button></nav>
-  </div>
-  <div class="justin" id="justin"></div>
-  <div class="hero">
-    <h1 data-t="title"></h1>
-    <p class="still" data-t="still"></p>
-    <p class="lead" data-t="lead"></p>
-  </div>
-  <figure class="hail" id="hailfig">
+  <div class="hail" id="hailfig">
     <svg id="hail" role="img"></svg>
+    <div class="front">
+      <div class="top">
+        <span class="brand">Collatz Graph</span>
+        <nav><a id="repo" href="#">GitHub</a><button class="ref" type="button" id="lang"></button></nav>
+      </div>
+      <div class="justin" id="justin"></div>
+      <div class="hero">
+        <h1 data-t="title"></h1>
+        <p class="still" data-t="still"></p>
+        <p class="lead" data-t="lead"></p>
+      </div>
+    </div>
     <!-- the rule, typeset once with KaTeX 0.19.1 (tools/vendor/katex holds its stylesheet and fonts) -->
     <div class="rule" lang="en"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>n</mi><mtext> is even</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>n</mi><mtext> is odd</mtext></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(n) = \begin{cases} n/2 &amp; \text{if } n \text{ is even} \\ 3n+1 &amp; \text{if } n \text{ is odd} \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord">/2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is even</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is odd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
     <div class="rule" lang="ko"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mtext>이 짝수일 때</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>n</mi><mtext>이 홀수일 때</mtext></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(n) = \begin{cases} n/2 &amp; n\text{이 짝수일 때} \\ 3n+1 &amp; n\text{이 홀수일 때} \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord">/2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord text"><span class="mord hangul_fallback">이</span><span class="mord"> </span><span class="mord hangul_fallback">짝수일</span><span class="mord"> </span><span class="mord hangul_fallback">때</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord text"><span class="mord hangul_fallback">이</span><span class="mord"> </span><span class="mord hangul_fallback">홀수일</span><span class="mord"> </span><span class="mord hangul_fallback">때</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
     <p class="path" id="hailpath"></p>
-  </figure>
+  </div>
   <div class="act">
     <div class="join">
       <p class="head" data-t="joinHead"></p>
@@ -539,17 +544,11 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
      step of the rule (halve an even number, triple an odd one and add one). */
   var tsvg = document.getElementById('hail'), hfig = document.getElementById('hailfig'), tpath = document.getElementById('hailpath');
   function fmt(v) { return v.toLocaleString('en-US'); }
-  /* colour by depth: violet at 1, through blue, to aqua at the top */
-  var HUES = [[86, 62, 204], [62, 84, 222], [44, 128, 226], [40, 176, 214], [92, 216, 208]];
-  function hue(f) {
-    var i = Math.min(HUES.length - 2, Math.floor(f * (HUES.length - 1))), u = f * (HUES.length - 1) - i, a = HUES[i], b = HUES[i + 1];
-    return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(a[j] + (b[j] - a[j]) * u); }).join(',') + ')';
-  }
   function drawHail() {
     var box = tsvg.getBoundingClientRect(), W = Math.max(280, Math.floor(box.width)), H = Math.max(240, Math.floor(box.height));
     var FS = W < 600 ? 6.5 : 7, BOT = W < 600 ? 22 : 30, CAP = 9999;
     /* rows about 28px apart; the top row sits on the top edge, half cut, so the tree runs on past the frame */
-    var D = Math.max(8, Math.round((H - BOT) / 28)), ROW = (H - BOT - 2) / D;
+    var D = Math.max(8, Math.min(18, Math.round((H - BOT) / 28))), ROW = (H - BOT - 2) / D;
     var top = { n: 1, d: 0, kids: [] }, all = [top], level = [top];
     for (var d = 1; d <= D; d++) {
       var next = [];
@@ -590,7 +589,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
       if (n.up && (seen || (n.up.x > -R && n.up.x < W + R))) n.e = s('line', { class: 't-edge', x1: n.x.toFixed(1), y1: n.y.toFixed(1), x2: n.up.x.toFixed(1), y2: n.up.y.toFixed(1) }, gE);
       if (!seen) return;
       var g = n.g = s('g', { class: 't-node', transform: 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')', tabindex: n.y > 0 ? 0 : -1, 'aria-label': t('treePath', { n: n.n, s: n.d }) }, gN);
-      s('circle', { r: R, fill: hue(n.d / D) }, g);
+      s('circle', { r: R }, g);
       s('text', { 'font-size': FS, y: (FS * 0.35).toFixed(2) }, g).textContent = n.n;
       g.addEventListener('pointerenter', function () { show(n); });
       g.addEventListener('focus', function () { show(n); });
