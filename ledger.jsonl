@@ -9,3 +9,4 @@
 {"problem": "S0025", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 4, "received_at": "2026-12-05T15:25:06Z", "points": 42, "commit": "a8966cc2c877b1a38c4f7590fd88e0d0b50240a0"}
 {"problem": "S0026", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 7, "received_at": "2026-12-05T15:56:54Z", "points": 74, "commit": "b509b0d7a03813badb52ab52390d900a40daf769"}
 {"problem": "S0042", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 9, "received_at": "2026-12-06T14:06:16Z", "points": 27, "commit": "139a43e8ac8ab5ebf06229791f9ff389dca41580"}
+{"problem": "S0031", "result": "proved", "by": "sunpunggi1", "by_id": 267971305, "pr": 11, "received_at": "2026-12-06T15:05:39Z", "points": 86, "commit": "e2d1793ad20b19b4f304b4d163535732234e36e3"}
