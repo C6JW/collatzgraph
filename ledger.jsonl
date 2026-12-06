@@ -6,5 +6,5 @@
 {"problem": "S0015", "result": "proved", "by": "juwonlee718", "pr": null, "received_at": "2026-12-05T10:04:10Z", "points": 0, "note": "proved before launch"}
 {"problem": "S0016", "result": "proved", "by": "juwonlee718", "pr": null, "received_at": "2026-12-05T10:04:18Z", "points": 0, "note": "proved before launch"}
 {"problem": "S0011", "result": "proved", "by": "juwonlee718", "pr": null, "received_at": "2026-12-05T10:04:28Z", "points": 0, "note": "proved before launch"}
-{"problem": "S0025", "result": "proved", "by": "juwonlee718", "pr": null, "received_at": "2026-12-05T15:25:06Z", "points": 0, "commit": "a8966cc2c877b1a38c4f7590fd88e0d0b50240a0", "note": "proved in a pre-launch test (#4)"}
-{"problem": "S0026", "result": "proved", "by": "juwonlee718", "pr": null, "received_at": "2026-12-05T15:56:54Z", "points": 0, "commit": "b509b0d7a03813badb52ab52390d900a40daf769", "note": "proved in a pre-launch test (#7)"}
+{"problem": "S0025", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 4, "received_at": "2026-12-05T15:25:06Z", "points": 42, "commit": "a8966cc2c877b1a38c4f7590fd88e0d0b50240a0"}
+{"problem": "S0026", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 7, "received_at": "2026-12-05T15:56:54Z", "points": 74, "commit": "b509b0d7a03813badb52ab52390d900a40daf769"}
