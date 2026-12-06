@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collatz Graph</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600&family=IBM+Plex+Sans+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Source+Sans+3:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600&family=IBM+Plex+Sans+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Source+Sans+3:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: the rules on top, then the graph with the selected problem beside it, then the same data as tables. */
 :root {
@@ -291,7 +291,10 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   function title(n) { return (lang === 'ko' && n.ko && n.ko[0]) || n.title; }
   function text(n) { return n.kind === 'bridge' ? '' : (lang === 'ko' && n.ko && n.ko[1]) || n.text; }
 
-  var JOIN = 'Clone https://github.com/' + D.repo + ' and read AGENTS.md. Tell me what it will do on my machine and ask me before you run anything, then help me contribute.';
+  var JOINS = {
+    en: 'Clone https://github.com/' + D.repo + ' and read AGENTS.md. Tell me what it will do on my machine and ask me before you run anything, then help me contribute.',
+    ko: 'https://github.com/' + D.repo + ' 를 받아서 AGENTS.md를 읽어 줘. 내 컴퓨터에서 무엇을 할지 먼저 알려 주고, 실행하기 전에 나한테 물어본 다음, 기여하는 걸 도와줘.'
+  };
   function nowS() { return Date.now() / 1000; }
   function live(n) { return n.status === 'open' ? 1 + Math.max(0, Math.floor((nowS() - n.opened) / 60)) : n.won; }
   D.nodes.forEach(function (n) { n.pts = n.kind === 'goal' ? null : live(n); });
@@ -474,7 +477,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
     document.getElementById('rule1').textContent = t('rule1');
     nodes.forEach(function (n) { if (n.kind !== 'goal') n.pts = live(n); });
     open.sort(function (a, b) { return b.pts - a.pts || (a.id < b.id ? -1 : 1); });
-    document.getElementById('joinline').textContent = JOIN;
+    document.getElementById('joinline').textContent = JOINS[lang];
     document.getElementById('copy').textContent = t('copy');
     document.getElementById('repo').href = 'https://github.com/' + D.repo;
     var last = done.filter(function (n) { return n.pr; }).slice(-1)[0], ji = document.getElementById('justin');
@@ -518,7 +521,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   document.getElementById('copy').addEventListener('click', function () {
     var b = this;
     function ok() { b.textContent = t('copied'); setTimeout(function () { b.textContent = t('copy'); }, 1600); }
-    try { navigator.clipboard.writeText(JOIN).then(ok, function () {}); } catch (e) {}
+    try { navigator.clipboard.writeText(JOINS[lang]).then(ok, function () {}); } catch (e) {}
     var r = document.createRange(); r.selectNodeContents(document.getElementById('joinline'));
     var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
   });
