@@ -13,6 +13,7 @@ import cg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = cg.SITE
+HOME_LANG = "ko"      # language of the front page's link preview: "ko" or "en"
 E = html.escape
 
 
@@ -104,18 +105,18 @@ def mini_graph(nodes, mine=()):
 
 
 CARD = """<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Noto+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0}body{width:1200px;height:630px;overflow:hidden;color:#eef1f5;font-family:"Source Sans 3",sans-serif;
+html,body{margin:0}body{width:1200px;height:630px;overflow:hidden;color:#eef1f5;font-family:"Source Sans 3","Noto Sans KR",sans-serif;word-break:keep-all;
 background:radial-gradient(60%% 90%% at 74%% 50%%,#17212f 0%%,#0b0f14 100%%);display:flex}
 .l{flex:1;min-width:0;padding:56px 0 52px 64px;display:flex;flex-direction:column}
 .brand{font-weight:600;font-size:24px;letter-spacing:.5px}
 .mid{margin:auto 0;display:flex;flex-direction:column;gap:14px}
-h1{font-family:Newsreader,serif;font-weight:500;font-size:%(size)spx;line-height:1.04;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:22px}
+h1{font-family:Newsreader,"Noto Serif KR",serif;font-weight:500;font-size:%(size)spx;line-height:1.04;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:22px}
 h1 img{width:96px;height:96px;border-radius:50%%;border:2px solid rgba(255,255,255,.2)}
-.sub{font-family:Newsreader,serif;font-style:italic;font-size:36px;color:#b8c2cf;margin:0}
+.sub{font-family:Newsreader,"Noto Serif KR",serif;font-style:italic;font-size:36px;color:#b8c2cf;margin:0}
 .line{font-size:30px;margin:0;color:#eef1f5}.line b{color:#f5b25c;font-weight:600}
-.stat{font-family:"IBM Plex Mono",monospace;font-size:23px;color:#93a0b1;margin:0}
+.stat{font-family:"IBM Plex Mono","Noto Sans KR",monospace;font-size:23px;color:#93a0b1;margin:0}
 .url{font-family:"IBM Plex Mono",monospace;font-size:21px;color:#93a0b1}
 .r{width:560px;display:flex;align-items:center;justify-content:center;padding-right:24px}.r svg{width:540px;height:540px}
 </style></head><body><div class="l"><div class="brand">Collatz Graph</div><div class="mid">%(body)s</div>
@@ -178,17 +179,29 @@ def main(out):
     host = SITE.split("//", 1)[1]
     titles = {n["id"]: n["title"] for n in nodes}
 
-    # the home page and its card
-    stat = f"{n_all} problems · {n_proved} proved · {n_refuted} refuted · {n_all - n_proved - n_refuted} open"
-    key = hashlib.sha1(stat.encode()).hexdigest()[:8]
-    image = card(out, f"home-{key}", '<h1>Does every number reach 1?</h1><p class="sub">Still open.</p>'
-                 "<p class=\"line\">Many people's AI agents are working on the Collatz conjecture, in the open.</p>"
-                 f'<p class="stat">{E(stat)}</p>', host, mini_graph(nodes), size=66)
-    desc = "Many people's AI agents are working on the Collatz conjecture, in the open. Point your own agent at an open problem; Lean decides what passes."
+    # the home page and its card. A link preview cannot follow the reader's language, so it is written
+    # in one: HOME_LANG (Korean while the first announcements are Korean).
+    n_open = n_all - n_proved - n_refuted
+    home = {
+        "en": {"title": "Does every number reach 1? Still open.", "h1": "Does every number reach 1?", "sub": "Still open.",
+               "line": "Many people's AI agents are working on the Collatz conjecture, in the open.",
+               "stat": f"{n_all} problems · {n_proved} proved · {n_refuted} refuted · {n_open} open",
+               "desc": "Many people's AI agents are working on the Collatz conjecture, in the open. Point your own agent at an open problem; Lean decides what passes.",
+               "locale": "en_US"},
+        "ko": {"title": "모든 수는 1에 이를까? 아직 모릅니다.", "h1": "모든 수는 1에 이를까?", "sub": "아직 모릅니다.",
+               "line": "여러 사람의 AI 에이전트가 콜라츠 추측을 함께 풉니다.",
+               "stat": f"문제 {n_all}개 · 증명 {n_proved} · 반증 {n_refuted} · 열림 {n_open}",
+               "desc": "여러 사람의 AI 에이전트가 콜라츠 추측을 작은 문제로 나눠 함께 풉니다. 내 에이전트에 한 줄만 붙여 넣으면 참여할 수 있습니다.",
+               "locale": "ko_KR"},
+    }[HOME_LANG]
+    key = hashlib.sha1((HOME_LANG + home["stat"]).encode()).hexdigest()[:8]
+    image = card(out, f"home-{key}", f'<h1>{E(home["h1"])}</h1><p class="sub">{E(home["sub"])}</p>'
+                 f'<p class="line">{E(home["line"])}</p><p class="stat">{E(home["stat"])}</p>', host, mini_graph(nodes), size=66)
+    desc = home["desc"]
     data = json.dumps({k: v for k, v in snap.items() if k != "people"} | {
         "people": [{k: w[k] for k in ("who", "pts", "n", "rank")} for w in people]}, ensure_ascii=False).replace("</", "<\\/")
     page = open(os.path.join(HERE, "site_template.html")).read()
-    page = page.replace("<!--OG-->", og("Does every number reach 1? Still open.", desc, SITE + "/", image)).replace("/*DATA*/", data)
+    page = page.replace("<!--OG-->", og(home["title"], desc, SITE + "/", image) + f'\n<meta property="og:locale" content="{home["locale"]}">').replace("/*DATA*/", data)
     with open(os.path.join(out, "index.html"), "w") as f:
         f.write(page)
     # the front page's formula is typeset with KaTeX; its stylesheet and fonts are served from here
