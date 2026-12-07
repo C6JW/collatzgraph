@@ -651,6 +651,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
     return list.sort(function (a, b) { return b.pts - a.pts || b.n - a.n || (a.who.toLowerCase() < b.who.toLowerCase() ? -1 : 1); });
   }
   function copyJoin(b, label) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'copy-' + (b.id || 'line'), title: 'Copy the join line', event: true }); } catch (e) {}
     function ok() { b.textContent = t('copied'); setTimeout(function () { b.textContent = t(label); }, 1600); }
     function fallback() {
       var line = document.getElementById('joinline'), r = document.createRange(); r.selectNodeContents(line);
@@ -743,5 +744,7 @@ tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--pick); }
   var sc = document.getElementById('scroll'); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
 })();
 </script>
+<!-- visit counts: GoatCounter, no cookies -->
+<script data-goatcounter="https://collatzgraph.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -151,7 +151,7 @@ td.id{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);wh
 try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}ko=s?s==='ko':(/(^|,)ko\\b/.test(l)||z==='Asia/Seoul')}catch(e){}
 if(ko){document.documentElement.lang='ko';[].forEach.call(document.querySelectorAll('[data-ko]'),function(e){e.textContent=e.getAttribute('data-ko')})}
 var c=document.getElementById('copy');if(c)c.addEventListener('click',function(){var t=c.textContent;try{navigator.clipboard.writeText(c.getAttribute('data-url')).then(function(){c.textContent=ko?'복사됨':'Copied';setTimeout(function(){c.textContent=t},1500)})}catch(e){}})})();
-</script></body></html>"""
+</script><script data-goatcounter="https://collatzgraph.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>"""
 
 
 def og(title, desc, url, image):
