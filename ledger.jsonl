@@ -55,3 +55,4 @@
 {"problem": "S0082", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 117, "received_at": "2026-12-07T15:08:29Z", "points": 9, "commit": "e74e1f83432972b805ab65e8a974e4b8ce52d3ae"}
 {"problem": "S0081", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 120, "received_at": "2026-12-07T15:09:41Z", "points": 10, "commit": "d3b45a023e7792509302a1c128b994ac832c05bb"}
 {"problem": "S0080", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 122, "received_at": "2026-12-07T15:16:13Z", "points": 16, "commit": "14b97d0233613126a2c8fb1d1d730345e7cc2354"}
+{"problem": "S0008", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 125, "received_at": "2026-12-07T15:19:33Z", "points": 439, "commit": "a5c1a7cfc67ef109d1664a6a9d66cec3e1598682"}
