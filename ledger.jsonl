@@ -11,3 +11,4 @@
 {"problem": "S0042", "result": "proved", "by": "juwonlee718", "by_id": 252180009, "pr": 9, "received_at": "2026-12-06T14:06:16Z", "points": 27, "commit": "139a43e8ac8ab5ebf06229791f9ff389dca41580"}
 {"problem": "S0031", "result": "proved", "by": "sunpunggi1", "by_id": 267971305, "pr": 11, "received_at": "2026-12-06T15:05:39Z", "points": 86, "commit": "e2d1793ad20b19b4f304b4d163535732234e36e3"}
 {"problem": "S0030", "result": "proved", "by": "nokryong", "by_id": 299033019, "pr": 12, "received_at": "2026-12-07T12:29:03Z", "points": 269, "commit": "697e191e295c25101a842cc7fc6e0257bba8995f"}
+{"problem": "S0047", "result": "proved", "by": "nokryong", "by_id": 299033019, "pr": 14, "received_at": "2026-12-07T12:33:00Z", "points": 10, "commit": "525d9f26870ac8d4952ba1b39210b476f8612c85"}
