@@ -15,3 +15,4 @@
 {"problem": "S0040", "result": "proved", "by": "nokryong", "by_id": 299033019, "pr": 18, "received_at": "2026-12-07T12:39:15Z", "points": 279, "commit": "c0cf142980f3df04466e00795377688e9811fc8f"}
 {"problem": "S0044", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 20, "received_at": "2026-12-07T12:42:27Z", "points": 20, "commit": "3182cd35dd6a35296b14964de1ee3d7e23acfa62"}
 {"problem": "S0050", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 23, "received_at": "2026-12-07T12:45:19Z", "points": 5, "commit": "85710ed01e3f8da5de53a018312d5cde5bf502ed"}
+{"problem": "S0041", "result": "proved", "by": "nokryong", "by_id": 299033019, "pr": 25, "received_at": "2026-12-07T12:46:10Z", "points": 286, "commit": "c4cec22ff76b5461853a4c7fce5223ff79e22dfb"}
