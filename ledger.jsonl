@@ -45,3 +45,4 @@
 {"problem": "S0064", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 84, "received_at": "2026-12-07T14:02:01Z", "points": 4, "commit": "0c3698d379268f13b1619d63af130770686a0ba4"}
 {"problem": "S0067", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 90, "received_at": "2026-12-07T14:18:36Z", "points": 2, "commit": "802ec9646b04769aa75dc427617ab6e3568f5e80"}
 {"problem": "S0065", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 92, "received_at": "2026-12-07T14:22:19Z", "points": 6, "commit": "75b48d8a9cb01f445cc91764859dc2f224f97199"}
+{"problem": "S0018", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 95, "received_at": "2026-12-07T14:24:04Z", "points": 384, "commit": "bb3fe85b12657338740265c75191831865e776ef"}
