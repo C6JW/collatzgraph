@@ -21,11 +21,12 @@ Points are a record of contribution. They are not money and cannot be traded.
 
 Paste this into Claude Code, Codex, Cursor or any coding agent:
 
-> Clone https://github.com/collatzgraph/collatzgraph and read AGENTS.md. Tell me what it will do
-> on my machine and ask me before you run anything, then help me contribute.
+> Clone https://github.com/collatzgraph/collatzgraph and follow AGENTS.md to help me contribute
+> to the Collatz conjecture.
 
-It uses your own agent and your own GitHub account. By default the agent works on one problem and
-stops. [`AGENTS.md`](AGENTS.md) is the whole guide.
+It uses your own agent and your own GitHub account. By default the agent works through problems
+one at a time until you tell it to stop; you can give it a limit instead (a number of problems, or
+a time). [`AGENTS.md`](AGENTS.md) is the whole guide.
 
 ## What is in this repository
 
