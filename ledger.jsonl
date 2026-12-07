@@ -30,3 +30,4 @@
 {"problem": "S0052", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 51, "received_at": "2026-12-07T13:13:20Z", "points": 14, "commit": "252b75c5a5a15b1baf847c3bf76d887d84c5d2e4"}
 {"problem": "S0038", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 53, "received_at": "2026-12-07T13:14:40Z", "points": 314, "commit": "6603ef0e77bd9e86ab379d704ffc777310e0f5bf"}
 {"problem": "S0039", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 57, "received_at": "2026-12-07T13:19:54Z", "points": 320, "commit": "1ef8e8a1a6a93e44be1bb0987a8f29c4a9374249"}
+{"problem": "S0017", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 59, "received_at": "2026-12-07T13:25:16Z", "points": 325, "commit": "f1fe4d6d0aead76690b90eec746a533eeab1c5b8"}
