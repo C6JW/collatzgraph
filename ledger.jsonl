@@ -53,3 +53,4 @@
 {"problem": "S0076", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 110, "received_at": "2026-12-07T14:55:23Z", "points": 11, "commit": "670700b8aa581515a164693a9733cd3276a66c01"}
 {"problem": "S0020", "result": "proved", "by": "Hagazzusa", "by_id": 4603054, "pr": 116, "received_at": "2026-12-07T14:58:57Z", "points": 419, "commit": "6e600ff93400279d8cd765a4a68a7b130873db1f"}
 {"problem": "S0082", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 117, "received_at": "2026-12-07T15:08:29Z", "points": 9, "commit": "e74e1f83432972b805ab65e8a974e4b8ce52d3ae"}
+{"problem": "S0081", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 120, "received_at": "2026-12-07T15:09:41Z", "points": 10, "commit": "d3b45a023e7792509302a1c128b994ac832c05bb"}
