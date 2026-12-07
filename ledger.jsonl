@@ -43,3 +43,4 @@
 {"problem": "S0063", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 79, "received_at": "2026-12-07T13:49:29Z", "points": 10, "commit": "1c89b75c9648645f933033a1b10a4764bf6fb933"}
 {"problem": "S0048", "result": "proved", "by": "murphybread", "by_id": 50486329, "pr": 81, "received_at": "2026-12-07T13:58:19Z", "points": 78, "commit": "29ebac30a2bc0e40adf6d00cd5fa300b862bb652"}
 {"problem": "S0064", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 84, "received_at": "2026-12-07T14:02:01Z", "points": 4, "commit": "0c3698d379268f13b1619d63af130770686a0ba4"}
+{"problem": "S0067", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 90, "received_at": "2026-12-07T14:18:36Z", "points": 2, "commit": "802ec9646b04769aa75dc427617ab6e3568f5e80"}
