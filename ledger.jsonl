@@ -60,3 +60,4 @@
 {"problem": "S0035", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 130, "received_at": "2026-12-07T15:36:43Z", "points": 456, "commit": "bfe1e9017b657c34df0f3f73b4345858250a676b"}
 {"problem": "S0087", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 131, "received_at": "2026-12-07T15:42:25Z", "points": 22, "commit": "0b2570a1b3ea7991348e511385e25e060593dbf7"}
 {"problem": "S0085", "result": "proved", "by": "alstjr159159-hue", "by_id": 366080063, "pr": 133, "received_at": "2026-12-07T15:44:33Z", "points": 24, "commit": "99c970a0e494517a948fe517495b7460cc68e66e"}
+{"problem": "S0084", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 135, "received_at": "2026-12-07T15:45:29Z", "points": 35, "commit": "8ec7fd93404a14ccfb92dd6df35a04adeb9cae98"}
