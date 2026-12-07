@@ -36,3 +36,4 @@
 {"problem": "S0058", "result": "proved", "by": "Revolutionarydove", "by_id": 294647577, "pr": 63, "received_at": "2026-12-07T13:29:46Z", "points": 12, "commit": "340935834ad49b8184b0e6f1b4feb6d5eefb8691"}
 {"problem": "S0060", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 68, "received_at": "2026-12-07T13:33:51Z", "points": 16, "commit": "e9ebea618a68d573c909bd701cd68230db230d13"}
 {"problem": "S0061", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 70, "received_at": "2026-12-07T13:35:54Z", "points": 18, "commit": "1c339ed98f488ec4045e545bd2a3f8fee98883b6"}
+{"problem": "S0057", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 72, "received_at": "2026-12-07T13:37:36Z", "points": 19, "commit": "c98493c25969b5c208ae752f50001a2d0a7300fb"}
