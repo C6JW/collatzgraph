@@ -49,3 +49,4 @@
 {"problem": "S0072", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 100, "received_at": "2026-12-07T14:41:00Z", "points": 4, "commit": "e36b2687d3d3f2e4c2b032352fcea44c2b0bdb6e"}
 {"problem": "S0071", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 102, "received_at": "2026-12-07T14:44:16Z", "points": 7, "commit": "0152f81d9fb9742b62c990d6f7d6ac5442e42fb7"}
 {"problem": "S0068", "result": "proved", "by": "Hagazzusa", "by_id": 4603054, "pr": 105, "received_at": "2026-12-07T14:45:43Z", "points": 8, "commit": "1a7d54b4dad602dfd09f3b46e4ae1220e0f7219a"}
+{"problem": "S0075", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 109, "received_at": "2026-12-07T14:50:15Z", "points": 6, "commit": "df1e52e4a5c9c63deeac8cbc1c9d33a6a1a1c0de"}
