@@ -27,3 +27,4 @@
 {"problem": "S0055", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 45, "received_at": "2026-12-07T13:09:29Z", "points": 10, "commit": "7fabcff1e78291f1aae58db4e0d4b011257d474f"}
 {"problem": "S0014", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 49, "received_at": "2026-12-07T13:10:12Z", "points": 310, "commit": "87284ae929104c5506e08c0ea37197382b3c7f79"}
 {"problem": "S0053", "result": "proved", "by": "wacheni", "by_id": 53849957, "pr": 47, "received_at": "2026-12-07T13:09:44Z", "points": 11, "commit": "851b5793cc6526010199dac03378449ebf6ad084"}
+{"problem": "S0052", "result": "proved", "by": "tacyon52", "by_id": 360788725, "pr": 51, "received_at": "2026-12-07T13:13:20Z", "points": 14, "commit": "252b75c5a5a15b1baf847c3bf76d887d84c5d2e4"}
