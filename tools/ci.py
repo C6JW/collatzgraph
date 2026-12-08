@@ -152,6 +152,36 @@ def judged(n):
     return None, None
 
 
+BOT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+
+
+def apply_by_hand(key, pr, sha):
+    """Put the judged file on main ourselves. GitHub refuses to let this workflow's token merge a pull
+    request whose branch is older than a change to a workflow file on main, even when the pull request
+    touches nothing but its proof; committing the one file directly is the same result."""
+    n, path = pr["number"], f"Collatz/P/{key}.lean"
+    if git_ok("fetch", "-q", "--depth=1", "origin", f"pull/{n}/head") != 0 or sh("git", "rev-parse", "FETCH_HEAD").strip() != sha:
+        raise RuntimeError("could not fetch the judged commit")
+    body = subprocess.run(["git", "show", f"FETCH_HEAD:{path}"], cwd=cg.ROOT, capture_output=True, check=True).stdout
+    for attempt in range(4):
+        sh("git", "pull", "-q", "--rebase", "origin", "main")
+        if os.path.exists(os.path.join(cg.ROOT, path)):
+            raise RuntimeError(f"{path} is already on main")
+        with open(os.path.join(cg.ROOT, path), "wb") as f:
+            f.write(body)
+        sh("git", "add", path)
+        sh("git", *BOT, "commit", "-q", "-m", f"{key} by @{pr['user']['login']} (#{n})")
+        if git_ok("push", "-q", "origin", "HEAD:main") == 0:
+            return sh("git", "rev-parse", "HEAD").strip()
+        sh("git", "reset", "-q", "--hard", "origin/main")
+        time.sleep(3)
+    raise RuntimeError("could not push the proof")
+
+
+def git_ok(*a):
+    return subprocess.run(["git", *a], cwd=cg.ROOT, capture_output=True).returncode
+
+
 def enter(pid, key, pr, merge_sha):
     """Append the solve to ledger.jsonl on main."""
     p = cg.problems()[pid]
@@ -163,9 +193,7 @@ def enter(pid, key, pr, merge_sha):
         with open(os.path.join(cg.ROOT, "ledger.jsonl"), "a") as f:
             f.write(json.dumps(entry) + "\n")
         sh("git", "add", "ledger.jsonl")
-        sh("git", "-c", "user.name=github-actions[bot]", "-c",
-           "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-           "commit", "-q", "-m", f"Record {key}: {entry['result']} by {entry['by']} (#{pr['number']}), {entry['points']} points")
+        sh("git", *BOT, "commit", "-q", "-m", f"Record {key}: {entry['result']} by {entry['by']} (#{pr['number']}), {entry['points']} points")
         if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=cg.ROOT).returncode == 0:
             return entry
         sh("git", "reset", "-q", "--hard", "origin/main")
@@ -196,11 +224,21 @@ def reconcile(pid):
             try:
                 if not key or again != key or pr["head"]["sha"] != sha:
                     raise RuntimeError("the pull request is not what was judged")
-                m = api(f"repos/{REPO}/pulls/{n}/merge", "PUT",
-                        {"merge_method": "squash", "sha": sha, "commit_title": f"{key} by @{pr['user']['login']} (#{n})"})
-                entry = enter(pid, key, pr, m["sha"])
-                comment(n, f"Merged. `{pid}` is {entry['result']}; **{entry['points']} points** to @{entry['by']}.\n\n"
+                try:
+                    merged = api(f"repos/{REPO}/pulls/{n}/merge", "PUT",
+                                 {"merge_method": "squash", "sha": sha, "commit_title": f"{key} by @{pr['user']['login']} (#{n})"})["sha"]
+                    by_hand = None
+                except RuntimeError as e:
+                    if "403" not in str(e):
+                        raise
+                    merged = by_hand = apply_by_hand(key, pr, sha)
+                entry = enter(pid, key, pr, merged)
+                comment(n, ("Merged" if not by_hand else f"Added to main as {by_hand[:7]} (GitHub would not let the bot merge this "
+                            f"pull request, so it committed the judged file itself)") +
+                           f". `{pid}` is {entry['result']}; **{entry['points']} points** to @{entry['by']}.\n\n"
                            f"Your page, with a card you can share: {cg.SITE}/u/{entry['by'].lower()}/ (it updates in a minute or two).")
+                if by_hand:
+                    close(n)
                 changed = True
             except Exception as e:
                 relabel(n, add=["fault"], remove=["passed"])
