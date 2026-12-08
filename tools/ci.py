@@ -210,6 +210,8 @@ def reconcile(pid):
             close(n)
     if changed:
         subprocess.run(["gh", "workflow", "run", "site.yml", "--repo", REPO, "--ref", "main"], capture_output=True)
+        # central takes the new solve in at once; its schedule is only a safety net
+        subprocess.run(["gh", "workflow", "run", "central.yml", "--repo", REPO, "--ref", "main"], capture_output=True)
 
 
 def record():
