@@ -11,6 +11,15 @@ class Unavailable(RuntimeError):
     abandoned without saving anything, so an outage does not use up the agenda."""
 
 
+# Where the agents run under Claude Code's sandbox (the workflow), these say which folders their
+# commands may use and which settings file holds the sandbox rules. Unset on a plain local run.
+POLICY = []
+if os.environ.get("CENTRAL_CLAUDE_ADD_DIRS"):
+    POLICY += ["--add-dir", *os.environ["CENTRAL_CLAUDE_ADD_DIRS"].split(os.pathsep)]
+if os.environ.get("CENTRAL_CLAUDE_SETTINGS"):
+    POLICY += ["--settings", os.environ["CENTRAL_CLAUDE_SETTINGS"]]
+
+
 def call(prompt, cwd, model=None, timeout=None):
     """Run one headless agent in `cwd`. It may read anything, write only in `cwd`, search the web,
     run python3 for cheap experiments, and type-check staged Lean through `centralctl stage-check`.
@@ -21,6 +30,7 @@ def call(prompt, cwd, model=None, timeout=None):
     cmd = ["claude", "-p", prompt, "--model", model or CFG["model"], "--output-format", "json",
            *(["--effort", CFG["effort"]] if CFG.get("effort") else []),
            "--no-session-persistence", "--strict-mcp-config", "--permission-mode", "acceptEdits",
+           *POLICY,
            "--allowedTools", "Read", "Grep", "Glob", "WebSearch", "WebFetch",
            f"Bash({CTL} stage-check*)", f"Bash({CTL} find *)", f"Bash({CTL} show *)",
            "Bash(python3 *)"]

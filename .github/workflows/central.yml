@@ -62,11 +62,41 @@ jobs:
         run: |
           curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      # Claude Code isolates the commands its agents run (and keeps secrets out of their environment) with bubblewrap
-      - name: Install the sandbox
+      # Claude Code runs its agents' commands in a sandbox and keeps secrets out of their environment.
+      # The rules: those commands may write only where a round has to (the scratch and statement
+      # folders, Lean's build folder, central's data), have no network, and the agents' file reads
+      # stay inside the checkout and central's data. The rules file sits where no agent can write.
+      - name: Install the sandbox and write its rules
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+          sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          mkdir -p Collatz/C Collatz/S Collatz/D .lake "$RUNNER_TEMP/central" "$RUNNER_TEMP/claude-policy"
+          cat > "$RUNNER_TEMP/claude-policy/settings.json" <<EOF
+          {
+            "sandbox": {
+              "enabled": true,
+              "failIfUnavailable": true,
+              "allowUnsandboxedCommands": false,
+              "network": { "allowedDomains": [], "strictAllowlist": true },
+              "filesystem": {
+                "allowWrite": [
+                  "$GITHUB_WORKSPACE/Collatz/C",
+                  "$GITHUB_WORKSPACE/Collatz/S",
+                  "$GITHUB_WORKSPACE/Collatz/D",
+                  "$GITHUB_WORKSPACE/.lake",
+                  "$RUNNER_TEMP/central"
+                ]
+              }
+            },
+            "permissions": {
+              "blockReadsOutsideWorkingDirectories": true,
+              "deny": ["Read(//proc/**)"]
+            }
+          }
+          EOF
+          python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$RUNNER_TEMP/claude-policy/settings.json"
+          echo "CENTRAL_CLAUDE_SETTINGS=$RUNNER_TEMP/claude-policy/settings.json" >> "$GITHUB_ENV"
+          echo "CENTRAL_CLAUDE_ADD_DIRS=$GITHUB_WORKSPACE:$RUNNER_TEMP/central" >> "$GITHUB_ENV"
       - name: One round
         if: ${{ !inputs.dry_run }}
         env:
@@ -88,6 +118,14 @@ jobs:
         run: |
           python3 central/ci.py collect "$RUNNER_TEMP/out"
           cp "$RUNNER_TEMP/round.log" "$RUNNER_TEMP/out/round.log"
+      # What each agent was asked and what it answered, kept a few days for debugging
+      - if: ${{ always() && !inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: central-calls
+          path: ${{ runner.temp }}/central/calls
+          if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: central-round

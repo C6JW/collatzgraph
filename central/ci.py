@@ -65,12 +65,18 @@ def allowed(status, path):
     return status == " M" and path in UPDATED
 
 
+def placeholder(status, path):
+    """The sandbox leaves 0-byte read-only files where it denied a write; they carry nothing."""
+    full = os.path.join(ROOT, path)
+    return status == "??" and os.path.isfile(full) and not os.path.islink(full) and os.path.getsize(full) == 0
+
+
 def collect(out):
-    bad = [f"{s} {p}" for s, p in changes() if not allowed(s, p)]
+    bad = [f"{s} {p}" for s, p in changes() if not allowed(s, p) and not placeholder(s, p)]
     if bad:
         fail("the round changed files it may not publish (nothing uploaded):\n" + "\n".join(bad))
     os.makedirs(out, exist_ok=True)
-    added = [p for s, p in changes() if s == "??"]
+    added = [p for s, p in changes() if s == "??" and allowed(s, p)]
     for p in UPDATED + added:          # problems.json and the state always travel together, changed or not
         os.makedirs(os.path.dirname(os.path.join(out, p)) or out, exist_ok=True)
         shutil.copyfile(os.path.join(ROOT, p), os.path.join(out, p))
