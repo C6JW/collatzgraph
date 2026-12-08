@@ -61,7 +61,9 @@ jobs:
         run: bash scripts/setup.sh --no-build
       - name: Install Claude Code
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337
+          # the installer fails now and then; try it a few times, then fall back to npm
+          for i in 1 2 3; do curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337 && break; sleep 15; done
+          [ -x "$HOME/.local/bin/claude" ] || npm install -g @anthropic-ai/claude-code@2.1.337
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       # Claude Code runs its agents' commands in a sandbox and keeps secrets out of their environment.
       # The rules (each checked on a runner): those commands may write only where a round has to
