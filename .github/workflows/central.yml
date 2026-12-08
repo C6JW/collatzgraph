@@ -46,15 +46,16 @@ jobs:
       contents: read
     outputs:
       sha: ${{ steps.base.outputs.sha }}
-    env:
-      CENTRAL_DATA: ${{ runner.temp }}/central
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
       - id: base
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          # the round's working files live outside the checkout
+          echo "CENTRAL_DATA=$RUNNER_TEMP/central" >> "$GITHUB_ENV"
       - name: Install Lean and Mathlib
         run: bash scripts/setup.sh --no-build
       - name: Install Claude Code
