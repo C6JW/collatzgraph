@@ -75,3 +75,4 @@
 {"problem": "S0022", "result": "proved", "by": "Hagazzusa", "by_id": 4603054, "pr": 176, "received_at": "2026-12-08T03:18:22Z", "points": 1158, "commit": "93645c675f7cf79485c8689fcccf1fc37cc76284"}
 {"problem": "S0045", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 177, "received_at": "2026-12-08T04:08:16Z", "points": 946, "commit": "7bc2efe12f11c82142e47b3f9d65c5c34c0bcd62"}
 {"problem": "S0096", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 181, "received_at": "2026-12-08T06:07:35Z", "points": 19, "commit": "f9b78235a67e518e2cf954ebd2dcffc5d258bd08"}
+{"problem": "S0093", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 183, "received_at": "2026-12-08T06:08:16Z", "points": 20, "commit": "575fa3972edec5ee7bac12cc7ac8eea43f9c29bf"}
