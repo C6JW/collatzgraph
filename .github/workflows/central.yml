@@ -63,9 +63,10 @@ jobs:
           curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       # Claude Code runs its agents' commands in a sandbox and keeps secrets out of their environment.
-      # The rules: those commands may write only where a round has to (the scratch and statement
-      # folders, Lean's build folder, central's data), have no network, and the agents' file reads
-      # stay inside the checkout and central's data. The rules file sits where no agent can write.
+      # The rules (each checked on a runner): those commands may write only where a round has to
+      # (the scratch and statement folders, Lean's build folder, central's data), have no network and
+      # cannot see the Claude token; the agents' own file tools write only in central's data and read
+      # only inside the checkout and central's data. The rules file sits where no agent can write.
       - name: Install the sandbox and write its rules
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat
@@ -85,6 +86,20 @@ jobs:
                   "$GITHUB_WORKSPACE/Collatz/D",
                   "$GITHUB_WORKSPACE/.lake",
                   "$RUNNER_TEMP/central"
+                ],
+                "denyWrite": [
+                  "$GITHUB_WORKSPACE/.github",
+                  "$GITHUB_WORKSPACE/central",
+                  "$GITHUB_WORKSPACE/tools",
+                  "$GITHUB_WORKSPACE/scripts",
+                  "$GITHUB_WORKSPACE/Collatz/P",
+                  "$GITHUB_WORKSPACE/Collatz/Known",
+                  "$GITHUB_WORKSPACE/Collatz/Defs.lean",
+                  "$GITHUB_WORKSPACE/Collatz/Goal.lean",
+                  "$GITHUB_WORKSPACE/ledger.jsonl",
+                  "$GITHUB_WORKSPACE/problems.json",
+                  "$GITHUB_WORKSPACE/README.md",
+                  "$GITHUB_WORKSPACE/AGENTS.md"
                 ]
               }
             },
@@ -97,6 +112,7 @@ jobs:
           python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$RUNNER_TEMP/claude-policy/settings.json"
           echo "CENTRAL_CLAUDE_SETTINGS=$RUNNER_TEMP/claude-policy/settings.json" >> "$GITHUB_ENV"
           echo "CENTRAL_CLAUDE_ADD_DIRS=$GITHUB_WORKSPACE:$RUNNER_TEMP/central" >> "$GITHUB_ENV"
+          echo "CENTRAL_CLAUDE_EDIT_ROOT=$RUNNER_TEMP/central" >> "$GITHUB_ENV"
       - name: One round
         if: ${{ !inputs.dry_run }}
         env:

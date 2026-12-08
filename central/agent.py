@@ -18,6 +18,9 @@ if os.environ.get("CENTRAL_CLAUDE_ADD_DIRS"):
     POLICY += ["--add-dir", *os.environ["CENTRAL_CLAUDE_ADD_DIRS"].split(os.pathsep)]
 if os.environ.get("CENTRAL_CLAUDE_SETTINGS"):
     POLICY += ["--settings", os.environ["CENTRAL_CLAUDE_SETTINGS"]]
+# Under the sandbox Claude Code ignores acceptEdits, so the folder the agents may write in is named
+# as an explicit rule (absolute path).
+WRITE = [f"Edit(/{os.environ['CENTRAL_CLAUDE_EDIT_ROOT']}/**)"] if os.environ.get("CENTRAL_CLAUDE_EDIT_ROOT") else []
 
 
 def call(prompt, cwd, model=None, timeout=None):
@@ -33,7 +36,7 @@ def call(prompt, cwd, model=None, timeout=None):
            *POLICY,
            "--allowedTools", "Read", "Grep", "Glob", "WebSearch", "WebFetch",
            f"Bash({CTL} stage-check*)", f"Bash({CTL} find *)", f"Bash({CTL} show *)",
-           "Bash(python3 *)"]
+           "Bash(python3 *)", *WRITE]
     t0 = time.time()
     try:
         p = subprocess.Popen(cmd, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
