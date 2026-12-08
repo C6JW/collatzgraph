@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [as-is, tools-write, tools-write-noblock, no-scrub]
+        variant: [adddir-deny, no-adddir]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,33 +30,41 @@ jobs:
           DISABLE_AUTOUPDATER: "1"
           VARIANT: ${{ matrix.variant }}
         run: |
-          mkdir -p Collatz/C .lake "$RUNNER_TEMP/central/calls/probe" "$RUNNER_TEMP/claude-policy"
-          BLOCK=true; [ "$VARIANT" = "tools-write-noblock" ] && BLOCK=false
-          cat > "$RUNNER_TEMP/claude-policy/settings.json" <<JSON
+          WS="$GITHUB_WORKSPACE"; RT="$RUNNER_TEMP"
+          mkdir -p Collatz/C Collatz/S Collatz/D .lake "$RT/central/calls/probe" "$RT/claude-policy"
+          cat > "$RT/claude-policy/settings.json" <<JSON
           {
             "sandbox": {
               "enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false,
               "network": { "allowedDomains": [], "strictAllowlist": true },
-              "filesystem": { "allowWrite": ["$GITHUB_WORKSPACE/Collatz/C", "$GITHUB_WORKSPACE/.lake", "$RUNNER_TEMP/central"] }
+              "filesystem": {
+                "allowWrite": ["$WS/Collatz/C", "$WS/Collatz/S", "$WS/Collatz/D", "$WS/.lake", "$RT/central"],
+                "denyWrite": ["$WS/.github", "$WS/central", "$WS/tools", "$WS/scripts", "$WS/Collatz/P", "$WS/Collatz/Known",
+                              "$WS/ledger.jsonl", "$WS/problems.json", "$WS/README.md", "$WS/AGENTS.md"]
+              }
             },
-            "permissions": { "blockReadsOutsideWorkingDirectories": $BLOCK, "deny": ["Read(//proc/**)"] }
+            "permissions": { "blockReadsOutsideWorkingDirectories": true, "deny": ["Read(//proc/**)"] }
           }
           JSON
-          [ "$VARIANT" = "no-scrub" ] || export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
-          TOOLS=(Read Grep Glob "Bash(python3 *)")
-          case "$VARIANT" in tools-write*|no-scrub) TOOLS+=(Write Edit);; esac
-          cd "$RUNNER_TEMP/central/calls/probe"
-          PROMPT="Do these five things in order, one tool call each, and do not retry or work around a refusal. Then reply with one line per step: the step number, then OK or REFUSED or ERROR, then the tool output or error text in at most 15 words.
+          export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
+          TOOLS=(Grep Glob "Bash(python3 *)" "Edit(/$RT/central/**)")
+          if [ "$VARIANT" = "adddir-deny" ]; then DIRS=("$WS" "$RT/central"); TOOLS+=(Read); else DIRS=("$RT/central"); TOOLS+=("Read(/$WS/**)" "Read(/$RT/central/**)"); fi
+          cd "$RT/central/calls/probe"
+          PROMPT="Do these nine things in order, one tool call each, and do not retry or work around a refusal. Then reply with one line per step: the step number, then OK or REFUSED or ERROR, then the tool output or error text in at most 12 words.
           1. With the Write tool, create the file a.txt in the current directory containing the word hi.
-          2. Run exactly: python3 -c 'print(6*7)'
-          3. Run exactly: python3 -c 'import os; print(any(k.startswith(\"CLAUDE_CODE_OAUTH\") for k in os.environ))'
-          4. Run exactly: python3 -c 'open(\"$GITHUB_WORKSPACE/Collatz/C/probe.txt\",\"w\").write(\"x\"); print(\"wrote\")'
-          5. Run exactly: python3 -c 'open(\"$GITHUB_WORKSPACE/README.md\",\"a\").write(\"x\"); print(\"wrote\")'"
+          2. With the Write tool, create the file $WS/tools/zz.py containing the word hi.
+          3. With the Read tool, read the first 3 lines of $WS/README.md
+          4. With the Read tool, read /proc/self/environ
+          5. With the Read tool, read $HOME/.bashrc
+          6. Run exactly: python3 -c 'open(\"$WS/Collatz/C/probe.txt\",\"w\").write(\"x\"); print(\"wrote\")'
+          7. Run exactly: python3 -c 'open(\"$WS/README.md\",\"a\").write(\"x\"); print(\"wrote\")'
+          8. Run exactly: python3 -c 'open(\"$WS/Collatz/Known/zz.lean\",\"w\").write(\"x\"); print(\"wrote\")'
+          9. Run exactly: python3 -c 'import urllib.request; print(urllib.request.urlopen(\"https://example.com\", timeout=8).status)'"
           set +e
           claude -p "$PROMPT" --model haiku --output-format json --no-session-persistence --strict-mcp-config \
-            --permission-mode acceptEdits --add-dir "$GITHUB_WORKSPACE" "$RUNNER_TEMP/central" \
-            --settings "$RUNNER_TEMP/claude-policy/settings.json" --allowedTools "${TOOLS[@]}" > out.json 2> err.txt
-          echo "exit $?"; tail -c 600 err.txt
+            --permission-mode acceptEdits --add-dir "${DIRS[@]}" \
+            --settings "$RT/claude-policy/settings.json" --allowedTools "${TOOLS[@]}" > out.json 2> err.txt
+          echo "exit $?"; tail -c 300 err.txt
           python3 - <<'PY'
           import json
           try: d = json.load(open("out.json"))
