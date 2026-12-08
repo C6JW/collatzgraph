@@ -1,0 +1,150 @@
+# One round of central (central/README.md): take in new solves, open new problems, publish them.
+#
+#   gate     (read token)            is there anything to do? python + sqlite only
+#   think    (read token, Claude)    runs the round; uploads what it may publish as an artifact
+#   publish  (write token, no Claude) checks the artifact, commits it, pushes it to main
+#
+# The agents in `think` read text written by participants (accepted proof files), so that job holds
+# no token that can write to this repository; `publish` runs no agent and no Lean.
+name: central
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Plumbing only: no agent calls and no push"
+        type: boolean
+        default: false
+  # Enabled after the first live rounds pass. The judge's record job also starts a run after each merge.
+  # schedule:
+  #   - cron: "*/5 * * * *"
+permissions: {}
+concurrency:
+  group: central
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      work: ${{ steps.gate.outputs.work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: gate
+        run: python3 central/ci.py gate
+
+  think:
+    needs: gate
+    if: needs.gate.outputs.work == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.base.outputs.sha }}
+    env:
+      CENTRAL_DATA: ${{ runner.temp }}/central
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Install Lean and Mathlib
+        run: bash scripts/setup.sh --no-build
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: One round
+        if: ${{ !inputs.dry_run }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
+          DISABLE_AUTOUPDATER: "1"
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::secret CLAUDE_CODE_OAUTH_TOKEN is not set"; exit 1; }
+          claude --version
+          set -o pipefail
+          python3 central/cli.py round 2>&1 | tee "$RUNNER_TEMP/round.log"
+      - name: One round (dry run, no agents)
+        if: ${{ inputs.dry_run }}
+        run: |
+          claude --version
+          set -o pipefail
+          python3 central/cli.py round --dry-run 2>&1 | tee "$RUNNER_TEMP/round.log"
+      - name: Collect what the round may publish
+        run: |
+          python3 central/ci.py collect "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/round.log" "$RUNNER_TEMP/out/round.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-round
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: think
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.think.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: central-round
+          path: ${{ runner.temp }}/round
+      - name: Check the artifact and stage it
+        run: |
+          cat "$RUNNER_TEMP/round/round.log"
+          python3 central/ci.py apply "$RUNNER_TEMP/round"
+      - id: push
+        name: Commit and push
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if git diff --cached --quiet; then echo "nothing to publish"; echo "site=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          site=false
+          git diff --cached --name-only | grep -qE '^(problems\.json|Collatz/)' && site=true
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "$(python3 central/ci.py message)"
+          git show --stat --format='%s' HEAD
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            # main moves under us (the judge records solves); the round's own files never conflict
+            # with that. If they do, drop the round: nothing is published and the state stays as it was.
+            if ! git rebase -q origin/main; then
+              git rebase --abort
+              echo "::error::the round does not apply to the current main; dropped, nothing published"
+              exit 1
+            fi
+            python3 central/ci.py keeps-ids origin/main
+            if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+              echo "main already has all of it"; echo "site=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "dry run: not pushing. Would push:"; git diff --stat origin/main HEAD
+              echo "site=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            if git push -q origin HEAD:main; then echo "site=$site" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "::error::could not push after 5 attempts; dropped, nothing published"
+          exit 1
+      # A push made with this workflow's token starts no workflow by itself
+      - if: steps.push.outputs.site == 'true'
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
