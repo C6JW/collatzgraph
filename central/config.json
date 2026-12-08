@@ -1,0 +1,19 @@
+{
+  "model": "opus",
+  "check_model": "opus",
+  "effort": "high",
+  "agent_timeout_s": 1800,
+  "build_timeout_s": 1800,
+  "max_open": 0,
+  "idle_explore": false,
+  "max_actions_per_call": 4,
+  "expansions_per_tick": 1,
+  "points_start": 1,
+  "points_per_minutes": 1,
+  "age_thresholds_min": [
+    120,
+    720,
+    2880
+  ],
+  "repo": "collatzgraph/collatzgraph"
+}
