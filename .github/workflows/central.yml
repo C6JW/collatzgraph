@@ -178,9 +178,10 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to publish"; echo "site=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           site=false
           git diff --cached --name-only | grep -qE '^(problems\.json|Collatz/)' && site=true
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "$(python3 central/ci.py message)"
+          # set for the whole step: the rebase below rewrites the commit and needs an identity too
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "$(python3 central/ci.py message)"
           git show --stat --format='%s' HEAD
           for i in 1 2 3 4 5; do
             git fetch -q origin main
