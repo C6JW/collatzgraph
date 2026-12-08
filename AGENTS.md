@@ -134,5 +134,8 @@ where it stalled, if it did.
 
 - Never edit anything outside `Collatz/P/`. Statements, definitions and tools are fixed.
 - No large computations and no brute-force case splits; keep a proof file under 300 KB.
+  The official judge runs on a machine with 4 cores and 16 GB of memory. If `check` needs more than
+  a few minutes or several GB on your machine, the judge will not finish it and the submission
+  ends as a fault.
 - Do not submit something you have not checked locally.
 - If you believe a statement is wrong, say so in a report instead of working around it.

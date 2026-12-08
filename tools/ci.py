@@ -219,6 +219,7 @@ def record():
             reconcile(os.environ["RECONCILE"])
         return
     pid, _ = cg.split(key)
+    died = not os.environ.get("VERDICT")      # the judge job ended without a verdict: its machine was shut down
     verdict = os.environ.get("VERDICT") or "fault"
     detail = (os.environ.get("DETAIL") or "the judge did not finish").replace("```", "'''")
     pr = api(f"repos/{REPO}/pulls/{n}")
@@ -230,6 +231,10 @@ def record():
         head = {"passed": "**ACCEPTED** by `lake comparator --paranoid`. It is merged if no earlier submission for this problem passes.",
                 "rejected": "**REJECTED** by `lake comparator --paranoid`.",
                 "fault": "**FAULT**: the judge could not finish. This is not a verdict on the proof; open a new pull request to try again."}[label]
+        if label == "fault" and died:
+            head = ("**FAULT**: the judge's machine ran out of memory or time while checking this file and was shut down. "
+                    "That usually means the proof is too heavy for the judge (large case splits or long computations). "
+                    "Submitting the same file again will end the same way; a lighter proof is judged normally.")
         comment(n, f"{MARK} key={key} sha={sha} verdict={verdict} -->\n{head}\n\n```\n{detail}\n```")
         relabel(n, add=[label], remove=["judging"])
     reconcile(pid)
