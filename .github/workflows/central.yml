@@ -14,9 +14,10 @@ on:
         description: "Plumbing only: no agent calls and no push"
         type: boolean
         default: false
-  # Enabled after the first live rounds pass. The judge's record job also starts a run after each merge.
-  # schedule:
-  #   - cron: "*/5 * * * *"
+  # A safety net: the judge's record job also starts a run after each merge. Runs never overlap
+  # (see concurrency below), and a run with nothing to do ends at the gate in a few seconds.
+  schedule:
+    - cron: "*/5 * * * *"
 permissions: {}
 concurrency:
   group: central
