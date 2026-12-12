@@ -179,3 +179,4 @@
 {"problem": "S0217", "result": "proved", "by": "chj0850-ui", "by_id": 339387776, "pr": 389, "received_at": "2026-12-12T19:37:32Z", "points": 18, "commit": "47bb5ea76309988f2461326a57b29b5eadf6c98b"}
 {"problem": "S0154", "result": "proved", "by": "chj0850-ui", "by_id": 339387776, "pr": 391, "received_at": "2026-12-12T20:10:23Z", "points": 2879, "commit": "febe1a92688bf104829214da2202a0bd349fe6c2"}
 {"problem": "S0219", "result": "proved", "by": "chj0850-ui", "by_id": 339387776, "pr": 392, "received_at": "2026-12-12T20:20:17Z", "points": 40, "commit": "945254003d5d0cd4841013d918e163b51f815d56"}
+{"problem": "S0223", "result": "proved", "by": "chj0850-ui", "by_id": 339387776, "pr": 394, "received_at": "2026-12-12T20:44:55Z", "points": 47, "commit": "5aaa4f3fb4048344ef298709943f530c7bd417bb"}
