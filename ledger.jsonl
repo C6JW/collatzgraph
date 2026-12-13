@@ -229,3 +229,4 @@
 {"problem": "S0278", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 474, "received_at": "2026-12-13T02:29:46Z", "points": 23, "commit": "b35157a32a408417357b9f6ad16579094f8bc459"}
 {"problem": "S0274", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 476, "received_at": "2026-12-13T02:31:18Z", "points": 33, "commit": "0ad9540a81f327efd7bbe0e3f653cef494e03f39"}
 {"problem": "S0275", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 478, "received_at": "2026-12-13T02:32:03Z", "points": 34, "commit": "ca8fe7e3f3df58c8a643983c821ca0f745488122"}
+{"problem": "S0282", "result": "proved", "by": "joonseok331park", "by_id": 118784195, "pr": 480, "received_at": "2026-12-13T02:40:45Z", "points": 3, "commit": "761581cdc55209891e67616440f38e3133eec169"}
