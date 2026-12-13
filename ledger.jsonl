@@ -191,3 +191,4 @@
 {"problem": "S0236", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 415, "received_at": "2026-12-12T23:52:14Z", "points": 189, "commit": "00d5cd66c21d2c8467d84b589dad1e794440f02a"}
 {"problem": "S0226", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 414, "received_at": "2026-12-12T23:52:07Z", "points": 234, "commit": "a8809d5a1348974e59a5ef434ff86876e9434824"}
 {"problem": "S0228", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 417, "received_at": "2026-12-12T23:56:40Z", "points": 239, "commit": "b69472034c0e19615c2029a9b03115d8970852f7"}
+{"problem": "S0227", "result": "proved", "by": "Cnoru", "by_id": 50525214, "pr": 416, "received_at": "2026-12-12T23:56:33Z", "points": 239, "commit": "50011e1343282ba6b7c2d6a36b916947f5733085"}
