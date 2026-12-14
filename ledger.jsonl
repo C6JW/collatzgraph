@@ -252,3 +252,4 @@
 {"problem": "S0301", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 524, "received_at": "2026-12-14T03:25:49Z", "points": 1003, "commit": "303cbfef0321c4418375e338d4b36120dedd5a54"}
 {"problem": "S0302", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 525, "received_at": "2026-12-14T03:26:06Z", "points": 1003, "commit": "35cca4c26d6aab08f17b1d97f849f2f575fcaa7d"}
 {"problem": "S0305", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 526, "received_at": "2026-12-14T03:26:21Z", "points": 250, "commit": "97b84a39130e4f8e871fd9c073b30f20f6f84422"}
+{"problem": "S0306", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 527, "received_at": "2026-12-14T03:42:00Z", "points": 3, "commit": "2ffbab8a7f302a63c6e6ca01c00b20906f3e4c1f"}
