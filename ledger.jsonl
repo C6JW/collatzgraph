@@ -338,3 +338,4 @@
 {"problem": "S0421", "result": "proved", "by": "xgbtxy", "by_id": 115146404, "pr": 632, "received_at": "2026-12-15T10:16:18Z", "points": 87, "commit": "4b21a9b278c848d2051ce9a7c2b4cae80facbc5a"}
 {"problem": "S0424", "result": "proved", "by": "xgbtxy", "by_id": 115146404, "pr": 633, "received_at": "2026-12-15T10:26:09Z", "points": 73, "commit": "791baa1b13266e77b78139b537f8be082ac93a69"}
 {"problem": "S0427", "result": "proved", "by": "xgbtxy", "by_id": 115146404, "pr": 634, "received_at": "2026-12-15T10:39:29Z", "points": 86, "commit": "12ccb9c9170d45c85d120c20f5a158b968168ff5"}
+{"problem": "S0423", "result": "proved", "by": "xgbtxy", "by_id": 115146404, "pr": 635, "received_at": "2026-12-15T11:08:52Z", "points": 116, "commit": "07f1652a56cfd02d04bef4eb0ccdb41620fd9844"}
