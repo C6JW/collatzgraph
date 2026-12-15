@@ -345,3 +345,4 @@
 {"problem": "S0428", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 640, "received_at": "2026-12-15T13:55:20Z", "points": 65, "commit": "2bfe55d2ed9f85670fbf7689b046316ef8aaeb05"}
 {"problem": "S0415", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 641, "received_at": "2026-12-15T16:16:19Z", "points": 471, "commit": "9c5aa175dfaa58ae6e8b7a8d357abf3fe95819f4"}
 {"problem": "S0430", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 642, "received_at": "2026-12-15T16:47:37Z", "points": 6, "commit": "9268afdc04d8f6ef8e6b47f61cf47acbdceb74f9"}
+{"problem": "S0429", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 643, "received_at": "2026-12-15T16:49:16Z", "points": 8, "commit": "564c3d45949552259e98c65778011e345b3e2772"}
