@@ -388,3 +388,4 @@
 {"problem": "S0487", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 683, "received_at": "2026-12-16T05:59:04Z", "points": 85, "commit": "a07c2a30bba99f0977465612aab557e83f39067a"}
 {"problem": "S0381", "result": "refuted", "by": "C6JW", "by_id": 84254337, "pr": 684, "received_at": "2026-12-16T06:05:36Z", "points": 2101, "commit": "d41556111cc6ca372402abc9f8a32a84d023d718"}
 {"problem": "S0482", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 685, "received_at": "2026-12-16T06:27:51Z", "points": 134, "commit": "a42b729661b463b357eb55cc31c5fec0f6a33ee5"}
+{"problem": "S0490", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 687, "received_at": "2026-12-16T08:05:17Z", "points": 173, "commit": "f928c95aa430453642352d7bc07e4966c054513e"}
