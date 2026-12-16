@@ -370,3 +370,4 @@
 {"problem": "S0464", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 665, "received_at": "2026-12-16T03:00:55Z", "points": 45, "commit": "389f2957190eeee5a957d7f0ab3c8c6ed731cf4f"}
 {"problem": "S0458", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 666, "received_at": "2026-12-16T03:05:14Z", "points": 64, "commit": "cbce88033efedc55c44b8e2728e771a9e06a9719"}
 {"problem": "S0463", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 667, "received_at": "2026-12-16T03:16:49Z", "points": 61, "commit": "f7e20077f942feee5130e7a386e136727de11f26"}
+{"problem": "S0457", "result": "proved", "by": "C6JW", "by_id": 84254337, "pr": 668, "received_at": "2026-12-16T03:19:34Z", "points": 79, "commit": "73b29feafbbc6ff42d3df64a2575228d42c79471"}
